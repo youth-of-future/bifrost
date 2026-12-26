@@ -1,0 +1,159 @@
+/* AP-09 research evidence (DOT-06-10). Uses the existing --ap- tokens only; light and dark follow automatically. */
+.ap-research { display: grid; gap: var(--ap-space-3); }
+
+.ap-rblock {
+  border: 1px solid var(--ap-border);
+  border-radius: var(--ap-radius-control);
+  background: var(--ap-surface);
+}
+.ap-rblock__summary {
+  display: flex;
+  align-items: center;
+  gap: var(--ap-space-2);
+  min-height: var(--ap-target-min);
+  padding: var(--ap-space-2) var(--ap-space-4);
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+.ap-rblock__summary::-webkit-details-marker { display: none; }
+.ap-rblock__summary::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--ap-text-muted);
+  border-bottom: 2px solid var(--ap-text-muted);
+  transform: rotate(-45deg);
+  transition: transform var(--ap-dur-fast) var(--ap-ease);
+  flex: none;
+}
+.ap-rblock[open] > .ap-rblock__summary::before { transform: rotate(45deg); }
+.ap-rblock__summary:focus-visible { outline: 2px solid var(--ap-focus); outline-offset: 2px; border-radius: var(--ap-radius-control); }
+.ap-rblock__title { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ap-rblock__count {
+  font-size: var(--ap-text-xs);
+  color: var(--ap-text-muted);
+  border: 1px solid var(--ap-border);
+  border-radius: var(--ap-radius-pill);
+  padding: 0 var(--ap-space-2);
+}
+.ap-rblock__body { padding: 0 var(--ap-space-4) var(--ap-space-4); display: grid; gap: var(--ap-space-3); min-width: 0; }
+
+.ap-rreq { border-top: 1px solid var(--ap-border); padding-top: var(--ap-space-3); }
+.ap-rreq:first-of-type { border-top: 0; padding-top: 0; }
+
+.ap-rsources { display: inline-flex; flex-wrap: wrap; gap: var(--ap-space-1) var(--ap-space-3); }
+.ap-rsources .ap-extlink { font-size: var(--ap-text-xs); }
+.ap-rstatus { font-size: var(--ap-text-xs); color: var(--ap-text-muted); overflow-wrap: anywhere; }
+
+.ap-rscenario {
+  border: 1px solid var(--ap-border);
+  border-radius: var(--ap-radius-control);
+  padding: var(--ap-space-3);
+  display: grid;
+  gap: var(--ap-space-2);
+  background: var(--ap-surface-sunken);
+}
+.ap-rscenario__head { margin: 0; overflow-wrap: anywhere; }
+
+/* research explorer and coverage */
+.ap-rindex__filters { display: flex; flex-wrap: wrap; gap: var(--ap-space-3); align-items: end; margin-bottom: var(--ap-space-4); }
+.ap-rindex__item-programmes { display: flex; flex-wrap: wrap; gap: var(--ap-space-1) var(--ap-space-3); font-size: var(--ap-text-xs); }
+.ap-rcoverage { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--ap-space-3); margin: 0; padding: 0; list-style: none; }
+.ap-rcoverage__item { border: 1px solid var(--ap-border); border-radius: var(--ap-radius-control); padding: var(--ap-space-3); background: var(--ap-surface); }
+.ap-rcoverage__value { font-family: var(--ap-font-display); font-size: var(--ap-text-2xl); font-weight: 600; display: block; }
+.ap-rcoverage__label { font-size: var(--ap-text-sm); color: var(--ap-text-muted); }
+
+@media (max-width: 640px) {
+  .ap-rblock__summary { padding: var(--ap-space-2) var(--ap-space-3); }
+  .ap-rblock__body { padding: 0 var(--ap-space-3) var(--ap-space-3); }
+}
+
+/* AP-09.1 targets: source links and programme links sit side by side in wrapping rows, so each one is a block-level
+   target of at least 24 x 24 px (WCAG 2.2 SC 2.5.8); a coarse pointer gets the 44 px comfort size. */
+.ap-rsources .ap-extlink { min-height: 24px; }
+.ap-rindex__item-programmes { align-items: center; }
+.ap-rindex__item-programmes a { display: inline-flex; align-items: center; min-height: 24px; max-width: 100%; overflow-wrap: anywhere; }
+@media (pointer: coarse) {
+  .ap-rindex__item-programmes a { min-height: var(--ap-target-min); }
+}
+
+/* AP-09.1 research explorer: one evidence item = title, kind and check date, the evidence statement set apart like a
+   quotation, then the programmes, the sources and the access caveat. */
+.ap-rindex__searchrow { flex-wrap: nowrap; align-items: center; }
+.ap-rindex__searchrow > .ap-search { flex: 1 1 auto; min-width: 0; }
+.ap-rindex__searchrow > .ap-chip { flex: none; }
+.ap-rindex__filters-button { flex: none; }
+
+.ap-revidence-list { list-style: none; margin: var(--ap-space-3) 0 0; padding: 0; display: flex; flex-direction: column; }
+.ap-revidence {
+  display: grid;
+  gap: var(--ap-space-2);
+  padding: var(--ap-space-4) 0;
+  border-top: 1px solid var(--ap-border);
+  min-width: 0;
+}
+.ap-revidence__head { display: grid; gap: var(--ap-space-1); min-width: 0; }
+.ap-revidence__title {
+  margin: 0;
+  font-size: var(--ap-text-md);
+  font-weight: 600;
+  line-height: var(--ap-leading-tight);
+  color: var(--ap-text);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.ap-revidence__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ap-space-1) var(--ap-space-3); margin: 0; font-size: var(--ap-text-xs); color: var(--ap-text-muted); }
+.ap-revidence__kind {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px var(--ap-space-2);
+  border: 1px solid var(--ap-border);
+  border-radius: var(--ap-radius-pill);
+  background: var(--ap-surface-sunken);
+  color: var(--ap-text);
+  font-weight: 600;
+}
+.ap-revidence__quote {
+  margin: 0;
+  max-width: var(--ap-measure);
+  padding: var(--ap-space-1) 0 var(--ap-space-1) var(--ap-space-3);
+  border-left: 3px solid var(--ap-border-strong);
+  color: var(--ap-text);
+  font-size: var(--ap-text-sm);
+  line-height: var(--ap-leading-body);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.ap-revidence__facts { display: grid; gap: var(--ap-space-1); margin: 0; font-size: var(--ap-text-xs); min-width: 0; }
+.ap-revidence__fact { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--ap-space-2); align-items: baseline; }
+.ap-revidence__fact > dt { color: var(--ap-text-muted); padding-top: 4px; }
+.ap-revidence__fact > dd { margin: 0; min-width: 0; }
+.ap-revidence__access { margin: 0; font-size: var(--ap-text-xs); color: var(--ap-text-muted); }
+
+/* the coverage tiles stay compact on a phone: two per row, smaller figures */
+@media (max-width: 767px) {
+  .ap-rcoverage { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ap-space-2); }
+  .ap-rcoverage__item { padding: var(--ap-space-2) var(--ap-space-3); }
+  .ap-rcoverage__value { font-size: var(--ap-text-xl); }
+  .ap-rcoverage__label { font-size: var(--ap-text-xs); }
+  .ap-revidence__fact { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .ap-revidence__fact > dt { padding-top: 0; }
+}
+
+/* filters in the mobile bottom sheet: the actions stay in view, and a focused chip never hides behind them */
+.ap-sheet__body:has(.ap-rindex__sheet) { scroll-padding-bottom: calc(var(--ap-target-min) + var(--ap-space-6)); }
+.ap-rindex__sheet { display: grid; gap: var(--ap-space-2); }
+.ap-rindex__sheet .ap-rindex__filters { margin-bottom: 0; }
+.ap-rindex__sheet-actions {
+  position: sticky;
+  bottom: calc(-1 * (var(--ap-space-5) + env(safe-area-inset-bottom, 0px)));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--ap-space-2);
+  margin-top: var(--ap-space-2);
+  padding: var(--ap-space-3) 0 calc(var(--ap-space-5) + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--ap-border);
+  background: var(--ap-surface-raised);
+}

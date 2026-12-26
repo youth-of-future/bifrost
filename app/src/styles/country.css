@@ -1,0 +1,149 @@
+/* AP-09.1: country page refinements (Bifrost). Owned by the country workstream; uses semantic tokens only. */
+
+/* ---------- country profile (#/countries/:name) ---------- */
+
+/* The flag and name in the page title take the title's size (CountryFlag defaults to small UI text). */
+.ap-countryprofile .ap-page__title .ap-country { font-size: inherit; gap: 0.4em; }
+.ap-countryprofile .ap-page__title .ap-flag { width: 1.05em; height: 0.7em; }
+/* an ISO-code tile (no bundled flag) sets its own small type: size it from that type instead */
+.ap-countryprofile .ap-page__title .ap-flag--code { font-size: 0.3em; width: 3.5em; height: 2.33em; font-family: var(--ap-font-ui); }
+.ap-countryprofile .ap-profile__sub { text-wrap: pretty; max-width: var(--ap-measure); }
+
+/* Layout: on-page contents beside the sections on wide screens, above them on narrow ones. */
+.ap-countryprofile__layout { display: grid; gap: var(--ap-space-4); min-width: 0; }
+.ap-countryprofile__main { display: flex; flex-direction: column; gap: var(--ap-space-4); min-width: 0; }
+/* Beside the contents column the main column is too narrow for two panels with label/value rows: stack them, and
+   give the labels a steady column so values line up. */
+.ap-countryprofile__main .ap-profile__grid { grid-template-columns: minmax(0, 1fr); }
+.ap-countryprofile .ap-kv { grid-template-columns: minmax(8rem, 15rem) minmax(0, 1fr); }
+@media (max-width: 520px) { .ap-countryprofile .ap-kv { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 1500px) {
+  .ap-countryprofile__main .ap-profile__grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+}
+@media (min-width: 1024px) {
+  .ap-countryprofile__layout { grid-template-columns: minmax(0, 1fr) 13.5rem; gap: var(--ap-space-6); align-items: start; }
+  .ap-countryprofile__layout > .ap-toc { grid-column: 2; grid-row: 1; }
+  .ap-countryprofile__main { grid-column: 1; grid-row: 1; }
+}
+
+/* On this page */
+.ap-toc { font-size: var(--ap-text-sm); min-width: 0; }
+.ap-toc__title { margin: 0 0 var(--ap-space-2); padding-left: var(--ap-space-3); font-weight: var(--ap-weight-strong); color: var(--ap-text-muted); }
+.ap-toc__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.ap-toc__link {
+  display: flex; align-items: baseline; gap: var(--ap-space-2);
+  min-height: 32px; padding: 6px var(--ap-space-3);
+  border-left: 2px solid var(--ap-border);
+  color: var(--ap-text-muted); text-decoration: none; line-height: 1.35;
+  transition: color var(--ap-dur-fast) var(--ap-ease), border-color var(--ap-dur-fast) var(--ap-ease);
+}
+.ap-toc__label { flex: 1; min-width: 0; text-wrap: pretty; }
+.ap-toc__count { flex: none; font-size: var(--ap-text-xs); color: var(--ap-text-faint); }
+.ap-toc__link[aria-current="location"] { color: var(--ap-text); border-left-color: var(--ap-accent); font-weight: var(--ap-weight-strong); }
+.ap-toc__link:focus-visible { outline-offset: -2px; border-radius: 0 var(--ap-radius-control) var(--ap-radius-control) 0; }
+@media (hover: hover) and (pointer: fine) {
+  .ap-toc__link:hover { color: var(--ap-text); border-left-color: var(--ap-border-strong); }
+}
+@media (min-width: 1024px) {
+  .ap-toc {
+    position: sticky; top: calc(var(--ap-header-h) + var(--ap-space-4));
+    max-height: calc(100vh - var(--ap-header-h) - var(--ap-space-8)); overflow-y: auto; overscroll-behavior: contain;
+    padding: 2px;
+  }
+}
+/* Narrow screens: one collapsed panel. */
+.ap-toc__disclosure { border: 1px solid var(--ap-border); border-radius: var(--ap-radius-panel); background: var(--ap-surface); }
+.ap-toc__summary {
+  display: flex; align-items: center; gap: var(--ap-space-2);
+  min-height: var(--ap-target-min); padding: 0 var(--ap-space-4);
+  font-weight: var(--ap-weight-strong); cursor: pointer; list-style: none;
+  border-radius: var(--ap-radius-panel);
+}
+.ap-toc__summary::-webkit-details-marker { display: none; }
+.ap-toc__summary::after {
+  content: ""; margin-left: auto; width: 7px; height: 7px; flex: none;
+  border-right: 2px solid var(--ap-text-muted); border-bottom: 2px solid var(--ap-text-muted);
+  transform: translateY(-2px) rotate(45deg); transition: transform var(--ap-dur-fast) var(--ap-ease);
+}
+.ap-toc__disclosure[open] > .ap-toc__summary::after { transform: translateY(2px) rotate(-135deg); }
+.ap-toc__summary:focus-visible { outline-offset: -2px; }
+.ap-toc__disclosure .ap-toc__list { padding: 0 var(--ap-space-3) var(--ap-space-3); }
+.ap-toc__disclosure .ap-toc__link { min-height: var(--ap-target-min); align-items: center; }
+
+/* Topic sections: title, statement count and (for legal routes) the standing caveat before the statements. */
+.ap-countryprofile__topichead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--ap-space-1) var(--ap-space-3); }
+.ap-countryprofile__topiccount { font-size: var(--ap-text-xs); color: var(--ap-text-muted); white-space: nowrap; }
+.ap-countryprofile__routenote {
+  margin: var(--ap-space-2) 0 0; max-width: var(--ap-measure);
+  font-size: var(--ap-text-xs); color: var(--ap-text-muted); text-wrap: pretty;
+}
+
+/* Statements: sentence-case labels; the kind of source sets the visual weight.
+   official  = quoted from an official source (full ink, no extra device)
+   secondary = from a secondary source (dashed caution rule beside the statement, plus its label)
+   summary   = public summary of a longer passage (dotted rule, plus its basis note) */
+.ap-countryprofile .ap-fact__attr { text-transform: none; letter-spacing: 0; font-size: var(--ap-text-sm); color: var(--ap-text); }
+.ap-countryprofile .ap-fact__text,
+.ap-countryprofile .ap-fact__items,
+.ap-countryprofile .ap-fact__kv { max-width: 75ch; text-wrap: pretty; }
+.ap-countryprofile .ap-fact[data-basis="secondary"],
+.ap-countryprofile .ap-fact[data-basis="summary"] { padding-left: var(--ap-space-3); border-left: 2px dashed var(--ap-caution); }
+.ap-countryprofile .ap-fact[data-basis="summary"] { border-left-style: dotted; border-left-color: var(--ap-border-strong); }
+.ap-countryprofile .ap-fact__meta { row-gap: var(--ap-space-1); }
+/* the folded rest of a long topic continues the same divided list */
+.ap-countryprofile .ap-expand > .ap-facts { margin-top: 0; }
+.ap-countryprofile .ap-expand > .ap-facts > .ap-fact:first-child { border-top: 1px solid var(--ap-border); padding-top: var(--ap-space-3); }
+.ap-countryprofile .ap-facts + .ap-expand { margin-top: 0; padding-top: var(--ap-space-2); border-top: 1px solid var(--ap-border); }
+@media (pointer: coarse) { .ap-countryprofile .ap-expand > summary { min-height: var(--ap-target-min); } }
+
+/* Country research (DOT-09): research notes, set on a sunken surface so they read apart from quoted statements. */
+.ap-countryprofile__research { background: var(--ap-surface-sunken); }
+/* a long unbroken value in one record must not widen the whole research column on a narrow screen */
+.ap-countryprofile .ap-research { grid-template-columns: minmax(0, 1fr); }
+.ap-countryprofile__research .ap-rblock__count { min-width: 2.25em; text-align: center; }
+.ap-rblock__more { margin-top: 0; padding-top: var(--ap-space-2); border-top: 1px solid var(--ap-border); }
+.ap-rlegal { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px var(--ap-space-4); }
+
+/* Recorded routes: the name leads, the reference id sits last. */
+.ap-countryprofile__recordname { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; }
+.ap-countryprofile__records .ap-mono { overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+  .ap-countryprofile .ap-panel { padding: var(--ap-space-4); }
+  .ap-countryprofile .ap-profile__header > div:first-child { flex-basis: 100%; }
+  .ap-countryprofile .ap-kv { margin: var(--ap-space-2) 0; }
+}
+
+/* ---------- countries list (#/countries) ---------- */
+.ap-countries-page .ap-country-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 248px), 1fr)); }
+.ap-countries-page .ap-countrycard { padding: var(--ap-space-4); gap: var(--ap-space-2); border-radius: var(--ap-radius-panel); }
+.ap-countries-page .ap-countrycard .ap-country__name { font-size: var(--ap-text-md); }
+.ap-countries-page .ap-countrycard .ap-country__name .ap-country { font-size: inherit; gap: var(--ap-space-2); }
+.ap-countries-page .ap-country__link { min-height: 28px; }
+.ap-countries-page .ap-country__links { gap: var(--ap-space-1) var(--ap-space-4); margin: 0; }
+.ap-country__none { color: var(--ap-text-muted); }
+.ap-country__notes {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 2px;
+  font-size: var(--ap-text-xs); color: var(--ap-text-muted); line-height: 1.4;
+}
+.ap-countries-page .ap-country__coverage { padding: 6px var(--ap-space-2); line-height: 1.45; text-wrap: pretty; }
+.ap-country__gaps { color: var(--ap-text-muted); }
+.ap-countries-page .ap-country__actions { gap: var(--ap-space-4); padding-top: var(--ap-space-2); border-top: 1px solid var(--ap-border); }
+.ap-countries-page .ap-countcounts dt { color: var(--ap-text); }
+.ap-countries-page .ap-countcounts dd.ap-muted-line { text-wrap: pretty; }
+@media (max-width: 640px) {
+  .ap-countries-page .ap-countcounts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ap-space-2); }
+  .ap-countries-page .ap-countcounts > div { padding: var(--ap-space-3); }
+}
+@media (max-width: 359px) {
+  .ap-countries-page .ap-countcounts { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-toc__link, .ap-toc__summary::after { transition: none; }
+}
+
+/* Back link: a comfortable target on its own line. */
+.ap-countryprofile > .ap-backlink { min-height: 24px; }
+@media (pointer: coarse) { .ap-countryprofile > .ap-backlink { min-height: var(--ap-target-min); } }

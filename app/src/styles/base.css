@@ -1,0 +1,120 @@
+/* Base layer: reset, typography, focus and motion preferences. Uses only --ap- tokens. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* mobile-native baseline (Skills R09): no tap flash, no font inflation. overscroll-behavior is left at the
+   default on the root on purpose - this is a scrolling document where pull-to-refresh is welcome; inner scroll
+   regions (sheets, nav) use `contain` instead. */
+html {
+  /* Keep focused and scrolled-to elements clear of the sticky header (and of the tab bar on phones), WCAG 2.4.11. */
+  scroll-padding-top: calc(var(--ap-header-h) + var(--ap-space-3));
+  scroll-padding-bottom: var(--ap-space-3);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--ap-bg);
+}
+
+button, a, [role="button"], [role="option"], [role="radio"], summary {
+  touch-action: manipulation;
+}
+button, [role="button"], [role="radio"], [role="tab"] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--ap-bg);
+  color: var(--ap-text);
+  font-family: var(--ap-font-ui);
+  font-size: var(--ap-text-md);
+  line-height: var(--ap-leading-body);
+  font-feature-settings: "kern", "liga";
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+#root { min-height: 100dvh; }
+
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
+
+h1, h2, h3 { line-height: var(--ap-leading-tight); text-wrap: balance; }
+p { text-wrap: pretty; }
+
+a { color: var(--ap-accent-ink); text-underline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  a:hover { text-decoration-thickness: 2px; }
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+img, svg { display: block; max-width: 100%; }
+
+/* Numbers that are compared across rows or tiles always use tabular figures. */
+/* Schibsted Grotesk's tabular feature also widens , . : ; so tabular figures apply only where an element holds a
+   number on its own (aligned columns, counters); running text that merely contains numbers keeps proportional
+   figures and normal punctuation. */
+.num, time { font-variant-numeric: lining-nums; }
+.ap-tabular, td.num, th.num, dd.num, .ap-stat__value { font-variant-numeric: tabular-nums lining-nums; }
+
+::selection { background: var(--ap-accent-soft); color: var(--ap-text); }
+
+/* Focus: one visible, consistent ring for keyboard users; never removed without a replacement. */
+:focus-visible {
+  outline: 2px solid var(--ap-focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+:focus:not(:focus-visible) { outline: none; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--ap-space-3);
+  top: -100px;
+  z-index: var(--ap-z-dialog);
+  padding: var(--ap-space-2) var(--ap-space-4);
+  border-radius: var(--ap-radius-control);
+  background: var(--ap-accent);
+  color: var(--ap-on-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip-link:focus { top: var(--ap-space-3); }
+
+/* Reduced motion: keep state changes, drop movement. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 767px) {
+  html { scroll-padding-top: calc(52px + var(--ap-space-3)); scroll-padding-bottom: calc(var(--ap-tabbar-h) + env(safe-area-inset-bottom, 0px) + var(--ap-space-3)); }
+}
+
+/* Touch devices: comfortable targets, no hover-only affordances. */
+@media (pointer: coarse) {
+  :root { --ap-control-h: 44px; }
+  /* iOS zooms into inputs below 16px; fix the cause rather than disabling zoom. */
+  input, select, textarea { font-size: 16px; }
+}

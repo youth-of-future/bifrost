@@ -1,0 +1,88 @@
+# Bifrost: public-source allowlist (REL-01.2, 26 December 2026)
+#
+# The GitHub repository youth-of-future/bifrost is PUBLIC. Its `source` branch carries only reviewed, public-safe
+# development files; `main` carries only the verified production build. This folder also holds the complete private
+# project, so EVERYTHING is ignored by default and only the paths re-included below can be committed.
+# Policy and reasons: docs/governance/public-source-policy.md. Check before committing:
+#   python scripts/check_public_source.py --staged
+
+# 1. Ignore everything at the top level...
+/*
+
+# ...except the public entry points and folders.
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/CLAUDE.md
+!/AGENTS.md
+!/app/
+!/assets/
+!/docs/
+!/scripts/
+
+# 2. Private, research, data, archive, generated and local folders stay local (already covered by /*; listed so
+#    that scripts/validate_inventory.py, which does not read "!" rules, can prove the originals are excluded).
+/private/
+/research/
+/data/
+/archive/
+/outputs/
+/release/
+/tmp/
+/.claude/
+
+# 3. docs/: only the public folders. Checkpoints, decisions, roadmap and internal documents stay local.
+/docs/*
+!/docs/README.md
+!/docs/architecture/
+!/docs/design/
+!/docs/development/
+!/docs/governance/
+!/docs/operations/
+!/docs/product/
+
+# 4. scripts/: only the public tools. The research pipeline, its tests and the release scripts embed applicant-specific
+#    privacy rules and run only against the local catalogue, so they stay local.
+/scripts/*
+!/scripts/build_brand_assets.py
+!/scripts/check_public_source.py
+
+# 5. app/: dependencies, builds and test artifacts.
+node_modules/
+/app/dist/
+/app/e2e/.results/
+/app/test-results/
+/app/playwright-report/
+/app/blob-report/
+*.tsbuildinfo
+
+# 6. Anywhere: private planner exports, secrets, caches, logs, archives and editor or OS files.
+application-planner-backup*.json
+planner-backup*.json
+my-planner-dates-private.ics
+planner-*.csv
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.log
+*.tmp
+~$*
+.~lock.*
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.zip
+*.tar.gz
+*.tgz
+*.7z

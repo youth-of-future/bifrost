@@ -1,0 +1,151 @@
+/* Bifrost brand layer (AP-09.1D): the display type voice, the logo, the welcome band and the one orchestrated motion
+   moment. Loaded last so it refines, rather than restates, the component styles. See docs/design-system.md and
+   docs/brand/brand-guidelines.md. */
+
+/* ---------- mark colours (the starlit vault) ---------- */
+:root { --ap-mark-outer: var(--ap-accent); --ap-mark-inner: var(--ap-gold-deco); --ap-mark-star: var(--ap-gold-deco);
+  --ap-hero-rib: #b8913f; --ap-hero-star: #b8913f; }
+:root[data-theme="dark"] { --ap-mark-outer: #d8b862; --ap-mark-inner: #9c7a3c; --ap-mark-star: #f2d99a;
+  --ap-hero-rib: #c9a458; --ap-hero-star: #f2d99a; }
+
+/* ---------- display voice: Cormorant Garamond for titles ---------- */
+.ap-page__title {
+  font-family: var(--ap-font-display);
+  font-weight: var(--ap-weight-display);
+  font-size: var(--ap-display-lg);
+  letter-spacing: -0.005em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.ap-page__lede { text-wrap: pretty; }
+.ap-panel__title, .ap-sheet__title { font-weight: var(--ap-weight-heading); letter-spacing: -0.005em; text-wrap: balance; }
+
+/* numbers: tabular, lining figures wherever figures are compared */
+.ap-readiness__pct, .ap-rcoverage__value, .ap-coverage__value, .num { font-variant-numeric: tabular-nums lining-nums; }
+
+/* ---------- logo lockup ---------- */
+.ap-logo { display: inline-flex; align-items: center; gap: 10px; color: var(--ap-text); }
+.ap-logo__word { font-family: var(--ap-font-display); font-weight: 600; font-size: 25px; letter-spacing: 0.01em; line-height: 1; }
+
+/* ---------- welcome band ---------- */
+.ap-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ap-space-8);
+  min-height: 280px;
+  padding: var(--ap-space-10) var(--ap-space-10) var(--ap-space-8);
+  border: 1px solid var(--ap-hero-line);
+  border-radius: var(--ap-radius-overlay);
+  background: var(--ap-hero-bg);
+  color: var(--ap-hero-text);
+  box-shadow: var(--ap-shadow-1);
+}
+/* the gilt plinth line along the top edge (Valhalla's architectural cue, kept to one hairline) */
+.ap-hero::before {
+  content: ""; position: absolute; left: var(--ap-space-10); right: var(--ap-space-10); top: -1px; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--ap-gold-deco), transparent);
+}
+.ap-hero--with-aside { grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr); align-items: start; }
+.ap-hero__art { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; }
+.ap-hero__curtain { opacity: 0; }
+:root[data-theme="dark"] .ap-hero__curtain { opacity: 0.55; }
+.ap-hero__content { display: flex; flex-direction: column; gap: var(--ap-space-3); max-width: 34rem; }
+.ap-hero__kicker {
+  margin: 0;
+  font-family: var(--ap-font-ui);
+  font-size: var(--ap-text-sm); font-weight: 600; letter-spacing: 0.01em;
+  color: var(--ap-hero-muted);
+}
+.ap-hero__title {
+  margin: 0;
+  font-family: var(--ap-font-display);
+  font-size: var(--ap-text-hero); font-weight: 600;
+  line-height: 1.02; letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.ap-hero__title em { font-style: italic; font-weight: 500; color: var(--ap-accent); }
+.ap-hero__lede { display: flex; flex-direction: column; gap: var(--ap-space-2); font-size: var(--ap-text-lg); line-height: 1.5; color: var(--ap-hero-text); text-wrap: pretty; }
+.ap-hero__lede p { margin: 0; }
+.ap-hero__meta { font-size: var(--ap-text-sm); color: var(--ap-hero-muted); }
+.ap-hero__actions { display: flex; flex-wrap: wrap; gap: var(--ap-space-3); margin-top: var(--ap-space-3); }
+.ap-hero__aside { position: relative; }
+
+.ap-hero--compact { min-height: 0; padding: var(--ap-space-8) var(--ap-space-8) var(--ap-space-6); }
+.ap-hero--compact .ap-hero__title { font-size: clamp(32px, 2.4vw + 16px, 46px); }
+.ap-hero--compact .ap-hero__content { max-width: 40rem; }
+
+/* buttons in the band follow the theme: the band is pale by day and obsidian by night */
+.ap-btn--hero { background: var(--ap-accent); color: var(--ap-on-accent); border-color: var(--ap-accent); font-weight: 620; }
+.ap-btn--hero-ghost { background: color-mix(in srgb, var(--ap-surface) 70%, transparent); color: var(--ap-text); border-color: var(--ap-border-strong); }
+@media (hover: hover) and (pointer: fine) {
+  .ap-btn--hero:hover { background: var(--ap-accent-hover); border-color: var(--ap-accent-hover); }
+  .ap-btn--hero-ghost:hover { background: var(--ap-surface); border-color: var(--ap-text-muted); }
+}
+.ap-kbd--hero { margin-left: var(--ap-space-1); }
+
+/* the orchestrated moment: the vault's ribs draw once per page load, then the stars appear. The text is not
+   animated: it is the content, and holding it back would delay reading and the largest paint. */
+@media (prefers-reduced-motion: no-preference) {
+  .ap-hero--intro .ap-hero__ribs path[pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ap-draw 1.1s var(--ap-ease-in-out) forwards; }
+  .ap-hero--intro .ap-hero__stars { animation: ap-fade 0.8s 0.7s var(--ap-ease-out) both; }
+}
+@keyframes ap-draw { to { stroke-dashoffset: 0; } }
+@keyframes ap-fade { from { opacity: 0; } }
+@media (forced-colors: active) { .ap-hero__art { display: none; } }
+
+@media (max-width: 1023px) {
+  .ap-hero--with-aside { grid-template-columns: minmax(0, 1fr); }
+  .ap-hero__art { opacity: 0.6; }
+}
+@media (max-width: 767px) {
+  .ap-hero { padding: var(--ap-space-6) var(--ap-space-5); min-height: 0; border-radius: var(--ap-radius-panel); gap: var(--ap-space-5); }
+  .ap-hero::before { left: var(--ap-space-5); right: var(--ap-space-5); }
+  /* on phones the art never sits behind text: only a band along the lower edge remains */
+  .ap-hero__art { -webkit-mask-image: linear-gradient(180deg, transparent 55%, #000 95%); mask-image: linear-gradient(180deg, transparent 55%, #000 95%); opacity: 0.7; }
+  .ap-hero__lede { font-size: var(--ap-text-md); }
+  .ap-hero__actions .ap-btn { flex: 1 1 auto; justify-content: center; }
+  .ap-kbd--hero { display: none; }
+}
+
+/* ---------- mobile filter disclosure (Explore programmes) ---------- */
+.ap-filters-toggle { display: none; }
+@media (max-width: 767px) {
+  .ap-filters-toggle {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--ap-space-2);
+    min-height: var(--ap-target-min); padding: 0 var(--ap-space-4);
+    border: 1px solid var(--ap-border-strong); border-radius: var(--ap-radius-control);
+    background: var(--ap-surface); color: var(--ap-text); font: inherit; font-weight: 600; cursor: pointer;
+  }
+  .ap-filters-toggle__count {
+    display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px;
+    border-radius: var(--ap-radius-pill); background: var(--ap-accent); color: var(--ap-on-accent); font-size: var(--ap-text-xs);
+  }
+  .ap-filters-toggle__chev { transition: transform var(--ap-dur-base) var(--ap-ease); }
+  .ap-filters-toggle[aria-expanded="true"] .ap-filters-toggle__chev { transform: rotate(180deg); }
+  .ap-filterbar__fold:not([data-open="true"]) { display: none !important; }
+}
+
+/* ---------- "Your time" zone picker (calendar) ---------- */
+.ap-tzpicker { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ap-space-2) var(--ap-space-3); margin-top: var(--ap-space-2); }
+.ap-tzpicker__label { display: inline-flex; align-items: center; gap: 6px; font-size: var(--ap-text-sm); font-weight: 600; color: var(--ap-text); }
+.ap-tzpicker .ap-select { max-width: 100%; min-height: var(--ap-target-min); }
+.ap-tzpicker__note { flex-basis: 100%; margin: 0; font-size: var(--ap-text-xs); color: var(--ap-text-muted); }
+@media (min-width: 768px) { .ap-tzpicker .ap-select { min-height: var(--ap-control-h); } }
+
+/* ---------- About Bifrost ---------- */
+.ap-about__header { flex-direction: row; align-items: center; gap: var(--ap-space-4); }
+.ap-about__mark { flex: none; }
+.ap-about__list { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: var(--ap-space-2); }
+.ap-about .ap-prose p { margin: 0 0 var(--ap-space-3); max-width: var(--ap-measure); }
+.ap-about .ap-prose p:last-child { margin-bottom: 0; }
+
+/* ---------- money terms (Finances) ---------- */
+.ap-terms { border: 1px solid var(--ap-border); border-radius: var(--ap-radius-panel); background: var(--ap-surface); }
+.ap-terms > summary { display: flex; align-items: center; min-height: var(--ap-target-min); padding: 0 var(--ap-space-4); font-weight: 600; cursor: pointer; border-radius: var(--ap-radius-panel); }
+.ap-terms__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--ap-space-4); margin: 0; padding: 0 var(--ap-space-4) var(--ap-space-3); }
+.ap-terms__grid dt { font-weight: 600; }
+.ap-terms__grid dd { margin: 2px 0 0; color: var(--ap-text-muted); font-size: var(--ap-text-sm); text-wrap: pretty; }
+.ap-terms__note { margin: 0; padding: 0 var(--ap-space-4) var(--ap-space-4); font-size: var(--ap-text-sm); color: var(--ap-text-muted); }

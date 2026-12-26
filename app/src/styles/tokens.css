@@ -1,0 +1,215 @@
+/* Bifrost design tokens (AP-09.1D; supersedes the AP-09.1 "Scandinavian Editorial / Nordic Aurora" set).
+   Original values for this project. One identity, two themes:
+   - "Obsidian Hall" (dark, the default): near-black obsidian and charcoal, celestial gold, starlight ivory text,
+     silver-grey secondary text; midnight undertones appear only in the brand band.
+   - "Daylight Hall" (light): ivory and porcelain, warm white surfaces, champagne and stone, antique gold, deep bronze,
+     near-black text.
+   Aurora colours are identity accents for brand moments (welcome band, illustrations) - never status, never data.
+
+   The --ap- prefix is kept as a stable namespace so component styles and saved preferences carry over.
+
+   Rules (docs/design-system.md):
+   - Components use semantic tokens only, never raw hex.
+   - Three separate colour families: brand (gold, aurora: identity and decoration), status (ok, caution, problem,
+     info, neutral: always with an icon or a word), data (--ap-data-*: charts, meters; never brand or status hues).
+   - Decorative gold (--ap-gold-deco, --ap-gold-line) never carries text: it measures under 3:1 on ivory.
+   - Contrast is tested for every text and control pair in both themes (src/styles/tokens.test.ts): text >= 4.5:1 on
+     every surface it sits on, control boundaries and focus rings >= 3:1. */
+
+:root {
+  /* ---------- type ---------- */
+  /* Hanken Grotesk (OFL-1.1) carries the interface and every figure; Cormorant Garamond (OFL-1.1) is the display
+     voice for page titles, section heads and the wordmark. Greek and Arabic text in the catalogue fall back to the
+     platform UI font, which covers both scripts. */
+  --ap-font-ui: "Hanken Grotesk Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --ap-font-display: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --ap-font-editorial: var(--ap-font-display);
+  --ap-text-xs: 12px;
+  --ap-text-sm: 13px;
+  --ap-text-md: 15px;
+  --ap-text-lg: 17px;
+  --ap-text-xl: 20px;
+  --ap-text-2xl: 26px;
+  --ap-text-3xl: 34px;
+  /* display sizes are set larger than sans equivalents: Cormorant's x-height is small */
+  --ap-display-sm: 22px;   /* section heads */
+  --ap-display-md: 28px;   /* panel titles on overview, profile section heads */
+  --ap-display-lg: 40px;   /* page titles */
+  --ap-text-hero: clamp(36px, 3.6vw + 14px, 58px);
+  --ap-leading-body: 1.55;
+  --ap-leading-tight: 1.15;
+  --ap-measure: 70ch;
+  --ap-weight-strong: 620;
+  --ap-weight-heading: 650;
+  --ap-weight-display: 600;
+
+  /* ---------- space (4px base) ---------- */
+  --ap-space-1: 4px;
+  --ap-space-2: 8px;
+  --ap-space-3: 12px;
+  --ap-space-4: 16px;
+  --ap-space-5: 20px;
+  --ap-space-6: 24px;
+  --ap-space-8: 32px;
+  --ap-space-10: 40px;
+  --ap-space-12: 48px;
+  --ap-space-16: 64px;
+  --ap-gutter: 32px;      /* page gutter: 32 desktop, 24 tablet, 16 phone (shell.css) */
+
+  /* ---------- radius: tighter, architectural; concentric by hierarchy ---------- */
+  --ap-radius-marker: 4px;
+  --ap-radius-control: 8px;
+  --ap-radius-panel: 12px;
+  --ap-radius-overlay: 16px;
+  --ap-radius-pill: 999px;
+
+  /* ---------- sizes ---------- */
+  --ap-header-h: 60px;
+  --ap-nav-w: 248px;
+  --ap-nav-rail-w: 72px;
+  --ap-tabbar-h: 64px;
+  --ap-control-h: 38px;
+  --ap-target-min: 44px;
+  --ap-content-max: 1320px;
+  --ap-reading-max: 760px;
+  --ap-rail-w: 272px;     /* explorer facet rail */
+
+  /* breakpoints (documentation; media queries use the same numbers): sm 480, md 768, lg 1024, xl 1280 */
+
+  /* ---------- motion (docs/design-system.md §9) ---------- */
+  --ap-ease: cubic-bezier(0.2, 0, 0, 1);          /* standard: state changes */
+  --ap-ease-out: cubic-bezier(0.23, 1, 0.32, 1);   /* entering elements */
+  --ap-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);/* on-screen movement */
+  --ap-dur-fast: 120ms;   /* hover, press */
+  --ap-dur-base: 180ms;   /* small state changes */
+  --ap-dur-slow: 260ms;   /* sheets, dialogs, disclosure */
+  --ap-dur-brand: 1400ms; /* the one orchestrated welcome moment */
+
+  /* ---------- layers ---------- */
+  --ap-z-sticky: 20;
+  --ap-z-nav: 30;
+  --ap-z-popover: 40;
+  --ap-z-dialog: 50;
+
+  color-scheme: light;
+
+  /* ---------- light theme: Daylight Hall ---------- */
+  --ap-bg: #f4f0e6;            /* ivory porcelain */
+  --ap-surface: #fffdf8;       /* warm white */
+  --ap-surface-sunken: #ede6d7;/* champagne stone */
+  --ap-surface-raised: #ffffff;
+  --ap-nav-bg: #f9f6ee;
+  --ap-text: #1d1810;          /* near-black */
+  --ap-text-muted: #564c3c;
+  --ap-text-faint: #645946;
+  --ap-border: #e0d6c2;        /* hairlines (decorative) */
+  --ap-border-strong: #857c6b; /* control boundaries: >= 3:1 on every surface */
+  --ap-accent: #7a5a1e;        /* antique gold: the interactive colour */
+  --ap-accent-hover: #5c4313;  /* deep bronze */
+  --ap-accent-soft: #f1e6cb;   /* champagne */
+  --ap-accent-ink: #6b4e17;
+  --ap-on-accent: #fffdf8;
+  --ap-focus: #7a5a1e;
+  --ap-marker-bg: #fffdf8;
+  --ap-marker-head: #1d1810;
+  --ap-marker-head-text: #f4f0e6;
+
+  --ap-ok: #2b6a43;
+  --ap-ok-soft: #e4efe5;
+  --ap-caution: #94500c;
+  --ap-caution-soft: #f7ead6;
+  --ap-problem: #a3332a;
+  --ap-problem-soft: #f6e3df;
+  --ap-info: #2d5888;
+  --ap-info-soft: #e3eaf3;
+  --ap-neutral: #564c3c;
+  --ap-neutral-soft: #ece6da;
+
+  /* brand (identity only; see rules above) */
+  --ap-gold-deco: #b8913f;     /* ornament, rules, the logo on light: never text */
+  --ap-gold-line: #d3ba86;     /* gilt hairlines */
+  --ap-gold-bright: #b8913f;
+  --ap-aurora-1: #0e8f6c;      /* aurora green */
+  --ap-aurora-2: #1a73ae;      /* aurora cyan */
+  --ap-aurora-3: #5b45de;      /* aurora violet */
+  --ap-aurora: linear-gradient(100deg, var(--ap-aurora-1), var(--ap-aurora-2) 55%, var(--ap-aurora-3));
+  /* the brand band: a pale vault by day, obsidian and midnight by night */
+  --ap-hero-bg: linear-gradient(180deg, #fffdf7 0%, #f1e8d6 100%);
+  --ap-hero-text: #1d1810;
+  --ap-hero-muted: #564c3c;
+  --ap-hero-line: #e0d6c2;
+
+  /* data (charts and meters): a fjord slate ramp, separate from brand gold and from status colours */
+  --ap-data-1: #1f4e5f;
+  --ap-data-2: #3d7487;
+  --ap-data-3: #7fa6b3;
+  --ap-data-4: #c4d6dc;
+  --ap-data-unknown: #cfc8ba;
+  --ap-chart-bar: var(--ap-data-1);
+  --ap-chart-context: #8f8676;
+  --ap-chart-grid: #e6dece;
+
+  /* elevation: hairline + soft warm ambient shadow; dark mode lifts surfaces instead */
+  --ap-shadow-1: 0 1px 0 rgba(70, 50, 15, 0.04), 0 1px 3px rgba(70, 50, 15, 0.06);
+  --ap-shadow-2: 0 2px 4px rgba(70, 50, 15, 0.05), 0 10px 28px -8px rgba(70, 50, 15, 0.16);
+  --ap-shadow-overlay: 0 1px 2px rgba(50, 35, 10, 0.08), 0 20px 50px -12px rgba(50, 35, 10, 0.3);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  /* Obsidian Hall */
+  --ap-bg: #0b0b0d;            /* obsidian */
+  --ap-surface: #141416;       /* charcoal */
+  --ap-surface-sunken: #0f0f11;
+  --ap-surface-raised: #1b1b1e;
+  --ap-nav-bg: #0e0e10;
+  --ap-text: #f1ebdd;          /* starlight ivory */
+  --ap-text-muted: #aca79d;    /* silver-grey */
+  --ap-text-faint: #9a958c;
+  --ap-border: #2a2824;
+  --ap-border-strong: #6f6b63;
+  --ap-accent: #d8b862;        /* celestial gold */
+  --ap-accent-hover: #e9cd84;
+  --ap-accent-soft: #29231a;
+  --ap-accent-ink: #e3c676;
+  --ap-on-accent: #17120a;
+  --ap-focus: #e3c676;
+  --ap-marker-bg: #1b1b1e;
+  --ap-marker-head: #d8b862;
+  --ap-marker-head-text: #17120a;
+
+  --ap-ok: #7ccb98;
+  --ap-ok-soft: #14261b;
+  --ap-caution: #e9ae5b;
+  --ap-caution-soft: #2e2212;
+  --ap-problem: #f2897c;
+  --ap-problem-soft: #331a17;
+  --ap-info: #8db7e8;
+  --ap-info-soft: #172131;
+  --ap-neutral: #aca79d;
+  --ap-neutral-soft: #1f1e1c;
+
+  --ap-gold-deco: #c9a458;
+  --ap-gold-line: #5a4c30;
+  --ap-gold-bright: #e2c373;
+  --ap-aurora-1: #3fd6a6;
+  --ap-aurora-2: #4bb8e8;
+  --ap-aurora-3: #8b7cf6;
+  --ap-hero-bg: radial-gradient(120% 150% at 82% 0%, #161c2e 0%, #0e1120 40%, #0b0b0d 78%);
+  --ap-hero-text: #f4eedf;
+  --ap-hero-muted: #bcb6a9;
+  --ap-hero-line: #2a2824;
+
+  --ap-data-1: #a9d3df;
+  --ap-data-2: #6fa7b8;
+  --ap-data-3: #3f7182;
+  --ap-data-4: #24434d;
+  --ap-data-unknown: #4a4740;
+  --ap-chart-bar: var(--ap-data-2);
+  --ap-chart-context: #6f6b63;
+  --ap-chart-grid: #242320;
+
+  --ap-shadow-1: 0 1px 0 rgba(0, 0, 0, 0.3);
+  --ap-shadow-2: 0 2px 6px rgba(0, 0, 0, 0.35), 0 12px 30px rgba(0, 0, 0, 0.4);
+  --ap-shadow-overlay: 0 1px 2px rgba(0, 0, 0, 0.45), 0 22px 50px rgba(0, 0, 0, 0.6);
+}

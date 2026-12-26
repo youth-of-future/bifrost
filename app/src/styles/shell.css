@@ -1,0 +1,311 @@
+/* App shell. Breakpoints: >=1024 full sidebar (collapsible to a rail, groups foldable); 768-1023 icon rail; <768 compact
+   header + group sub-nav + five group tabs at the bottom (AP-09.1D; the "More" sheet is gone). */
+
+.ap-shell {
+  display: grid;
+  grid-template-columns: var(--ap-nav-w) minmax(0, 1fr);
+  min-height: 100dvh;
+}
+.ap-shell[data-nav="collapsed"] { grid-template-columns: var(--ap-nav-rail-w) minmax(0, 1fr); }
+/* The sidebar is sticky at viewport height; paint its column on the shell too, so the nav surface and its rule
+   run the full page height (visible when the page is longer than the viewport, e.g. full-page captures). */
+.ap-shell { background: linear-gradient(to right, var(--ap-nav-bg) calc(var(--ap-nav-w) - 1px), var(--ap-border) 0 var(--ap-nav-w), transparent 0); }
+.ap-shell[data-nav="collapsed"] { background: linear-gradient(to right, var(--ap-nav-bg) calc(var(--ap-nav-rail-w) - 1px), var(--ap-border) 0 var(--ap-nav-rail-w), transparent 0); }
+@media (max-width: 767px) { .ap-shell, .ap-shell[data-nav="collapsed"] { background: none; } }
+.ap-shell__body { min-width: 0; display: flex; flex-direction: column; }
+
+/* ---------- sidebar ---------- */
+.ap-sidebar {
+  position: sticky; top: 0;
+  height: 100dvh;
+  display: flex; flex-direction: column;
+  background: var(--ap-nav-bg);
+  border-right: 1px solid var(--ap-border);
+  overflow-y: auto; overflow-x: hidden;
+  overscroll-behavior: contain;
+  z-index: var(--ap-z-nav);
+}
+.ap-sidebar__brand { display: flex; align-items: center; height: var(--ap-header-h); padding: 0 var(--ap-space-4); flex: none; }
+.ap-brand { display: inline-flex; align-items: center; color: var(--ap-text); text-decoration: none; min-width: 0; border-radius: var(--ap-radius-control); padding: 4px 6px 4px 2px; margin-left: -2px; }
+/* .ap-logo and .ap-logo__word are styled in brand.css (single source for the lockup). */
+.ap-mark { flex: none; }
+.ap-logo__word { white-space: nowrap; }
+
+.ap-sidebar__nav { flex: 1; padding: var(--ap-space-2) var(--ap-space-3); display: flex; flex-direction: column; gap: var(--ap-space-3); }
+.ap-navgroup { display: flex; flex-direction: column; gap: 2px; }
+.ap-navgroup__label {
+  margin: 0;
+  padding: 0 var(--ap-space-3) 2px;
+  font-family: var(--ap-font-ui);
+  font-size: var(--ap-text-xs); font-weight: 600; line-height: 1.2;
+  color: var(--ap-text-muted);
+  white-space: nowrap;
+}
+/* AP-09.1D: the group heading folds its group. Quiet by default; the chevron explains the affordance. */
+.ap-navgroup__toggle {
+  display: flex; align-items: center; gap: var(--ap-space-2);
+  width: calc(100% + 2 * var(--ap-space-3)); margin: 0 calc(-1 * var(--ap-space-3));
+  min-height: 28px; padding: 0 var(--ap-space-3);
+  border: 0; border-radius: var(--ap-radius-marker); background: transparent;
+  color: inherit; font: inherit; letter-spacing: 0.01em; text-align: left; cursor: pointer;
+}
+.ap-navgroup__toggle > span:first-child { flex: 1; }
+.ap-navgroup__chevron { flex: none; color: var(--ap-text-faint); transition: transform var(--ap-dur-fast) var(--ap-ease); }
+.ap-navgroup[data-folded] .ap-navgroup__chevron { transform: rotate(-90deg); }
+.ap-navgroup__toggle[data-active]::after {
+  /* folded group holding the current page: a small gold star-point beside the label */
+  content: ""; order: 1; width: 6px; height: 6px; border-radius: 50%; background: var(--ap-accent);
+}
+.ap-navgroup__toggle[data-active] .ap-navgroup__chevron { order: 2; }
+@media (hover: hover) and (pointer: fine) { .ap-navgroup__toggle:hover { color: var(--ap-text); } }
+/* Fold: animate the row track, not height, so the list keeps its natural size. */
+.ap-navgroup__body { display: grid; grid-template-rows: 1fr; transition: grid-template-rows var(--ap-dur-base) var(--ap-ease); }
+.ap-navgroup__body > * { min-height: 0; overflow: hidden; }
+.ap-navgroup[data-folded] .ap-navgroup__body { grid-template-rows: 0fr; }
+.ap-navgroup__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+
+.ap-navlink {
+  position: relative;
+  display: flex; align-items: center; gap: var(--ap-space-3);
+  width: 100%;
+  min-height: 36px; padding: 0 var(--ap-space-3);
+  border: 0; border-radius: var(--ap-radius-control);
+  background: transparent;
+  color: var(--ap-text-muted);
+  font-size: var(--ap-text-md); font-weight: 500;
+  text-decoration: none; text-align: left; white-space: nowrap;
+  transition: background-color var(--ap-dur-fast) var(--ap-ease), color var(--ap-dur-fast) var(--ap-ease);
+}
+.ap-navlink__icon { flex: none; }
+.ap-navlink__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ap-navlink__tag {
+  font-size: 11px; font-weight: 500;
+  padding: 1px 7px; border-radius: var(--ap-radius-pill);
+  border: 1px dashed var(--ap-border-strong); color: var(--ap-text-muted);
+}
+.ap-navlink.active, .ap-navlink[aria-current="page"] { background: var(--ap-surface); color: var(--ap-text); font-weight: 600; box-shadow: inset 0 0 0 1px var(--ap-border); }
+.ap-navlink.active::before {
+  content: ""; position: absolute; left: -12px; top: 9px; bottom: 9px; width: 2px;
+  border-radius: 0 2px 2px 0; background: var(--ap-accent);
+}
+.ap-navlink.active .ap-navlink__icon { color: var(--ap-accent-ink); }
+.ap-navlink:active { transform: scale(0.98); }
+@media (hover: hover) and (pointer: fine) {
+  .ap-navlink:not(.active):hover { background: color-mix(in srgb, var(--ap-surface) 70%, transparent); color: var(--ap-text); }
+}
+
+.ap-sidebar__footer {
+  flex: none; display: flex; flex-direction: column; gap: 2px;
+  padding: var(--ap-space-3);
+  border-top: 1px solid var(--ap-border);
+}
+.ap-sidebar__collapse { color: var(--ap-text-muted); }
+.ap-sidebar__collapse--top { margin-left: auto; margin-right: calc(-1 * var(--ap-space-2)); width: 36px; height: 36px; }
+
+/* Collapsed rail (desktop preference, or forced at 768-1023px by JS + media query). */
+.ap-shell[data-nav="collapsed"] .ap-sidebar__brand { justify-content: center; padding: 0; }
+.ap-shell[data-nav="collapsed"] .ap-logo__word,
+.ap-shell[data-nav="collapsed"] .ap-navlink__label,
+.ap-shell[data-nav="collapsed"] .ap-navlink__tag { display: none; }
+.ap-shell[data-nav="collapsed"] .ap-sidebar__nav { padding: var(--ap-space-2) var(--ap-space-2); gap: var(--ap-space-3); }
+.ap-shell[data-nav="collapsed"] .ap-navgroup__label {
+  /* group labels become a hairline divider; the text stays for screen readers */
+  position: relative; height: 1px; padding: 0; margin: 0 var(--ap-space-2) var(--ap-space-1);
+  overflow: hidden; color: transparent; background: var(--ap-border);
+}
+.ap-shell[data-nav="collapsed"] .ap-navgroup:first-child .ap-navgroup__label { background: transparent; }
+.ap-shell[data-nav="collapsed"] .ap-navlink { justify-content: center; padding: 0; min-height: 44px; }
+.ap-shell[data-nav="collapsed"] .ap-navlink.active::before { left: -8px; }
+.ap-shell[data-nav="collapsed"] .ap-sidebar__footer { padding: var(--ap-space-2); }
+/* Planned items in the rail: a small dashed ring instead of the text tag. */
+.ap-shell[data-nav="collapsed"] .ap-navlink:has(.ap-navlink__tag)::after {
+  content: ""; position: absolute; top: 9px; right: 11px; width: 6px; height: 6px;
+  border-radius: 50%; border: 1.5px solid var(--ap-text-faint);
+}
+
+/* ---------- header ---------- */
+.ap-header {
+  position: sticky; top: 0; z-index: var(--ap-z-sticky);
+  display: flex; align-items: center; gap: var(--ap-space-4);
+  min-height: var(--ap-header-h);
+  padding: env(safe-area-inset-top, 0px) var(--ap-space-6) 0;
+  background: color-mix(in srgb, var(--ap-bg) 86%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid var(--ap-border);
+}
+@supports not (backdrop-filter: blur(1px)) { .ap-header { background: var(--ap-bg); } }
+@media (prefers-reduced-transparency: reduce) { .ap-header { background: var(--ap-bg); backdrop-filter: none; } }
+@media (forced-colors: active) { .ap-header { background: Canvas; } }
+
+/* global search trigger */
+.ap-searchbtn {
+  display: inline-flex; align-items: center; gap: var(--ap-space-2);
+  min-height: 36px; min-width: 200px; padding: 0 6px 0 var(--ap-space-3);
+  border: 1px solid var(--ap-border); border-radius: var(--ap-radius-control);
+  background: var(--ap-surface); color: var(--ap-text-muted);
+  font: inherit; font-size: var(--ap-text-sm); cursor: pointer;
+  box-shadow: var(--ap-shadow-1);
+  transition: border-color var(--ap-dur-fast) var(--ap-ease), color var(--ap-dur-fast) var(--ap-ease);
+}
+.ap-searchbtn__label { flex: 1; text-align: left; }
+@media (hover: hover) and (pointer: fine) { .ap-searchbtn:hover { border-color: var(--ap-border-strong); color: var(--ap-text); } }
+.ap-kbd {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px;
+  border: 1px solid var(--ap-border); border-bottom-width: 2px; border-radius: 6px;
+  background: var(--ap-surface-sunken); color: var(--ap-text-muted);
+  font: 600 11px/1 var(--ap-font-ui); white-space: nowrap;
+}
+
+/* command palette */
+.ap-palette {
+  width: min(680px, calc(100vw - 24px)); max-height: min(620px, calc(100dvh - 96px));
+  margin: 10vh auto auto; padding: 0;
+  border: 1px solid var(--ap-border); border-radius: var(--ap-radius-overlay);
+  background: var(--ap-surface-raised); color: var(--ap-text);
+  box-shadow: var(--ap-shadow-overlay);
+  overflow: hidden;
+}
+/* no open animation: the palette is keyboard-triggered and used many times a day (review-animations, R10) */
+.ap-palette[open] { display: flex; }
+.ap-palette::backdrop { background: rgba(7, 13, 25, 0.45); }
+.ap-palette__inner { display: flex; flex-direction: column; width: 100%; min-height: 0; }
+.ap-palette__field { display: flex; align-items: center; gap: var(--ap-space-3); padding: 0 var(--ap-space-4); border-bottom: 1px solid var(--ap-border); color: var(--ap-text-muted); }
+.ap-palette__input {
+  flex: 1; min-width: 0; height: 56px; border: 0; background: transparent; color: var(--ap-text);
+  font: inherit; font-size: var(--ap-text-lg);
+}
+.ap-palette__input:focus { outline: none; }
+.ap-palette__input::-webkit-search-cancel-button { display: none; }
+.ap-palette__field:focus-within { box-shadow: inset 0 -2px 0 var(--ap-focus); }
+.ap-palette__results { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--ap-space-2); scroll-padding: var(--ap-space-8) 0 var(--ap-space-2); }
+.ap-palette__list, .ap-palette__sublist { list-style: none; margin: 0; padding: 0; }
+.ap-palette__group { padding: var(--ap-space-3) var(--ap-space-3) var(--ap-space-1); font-size: var(--ap-text-xs); font-weight: 600; color: var(--ap-text-muted); }
+.ap-palette__group span { font-weight: 500; }
+.ap-palette__option {
+  display: flex; align-items: center; gap: var(--ap-space-3);
+  min-height: var(--ap-target-min); padding: 6px var(--ap-space-3);
+  border-radius: var(--ap-radius-control); cursor: pointer;
+}
+.ap-palette__option[aria-selected="true"] { background: var(--ap-accent-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ap-accent) 35%, transparent); }
+.ap-palette__icon { flex: none; color: var(--ap-text-muted); }
+.ap-palette__option[aria-selected="true"] .ap-palette__icon { color: var(--ap-accent-ink); }
+.ap-palette__text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ap-palette__title { font-weight: 560; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ap-palette__detail { font-size: var(--ap-text-sm); color: var(--ap-text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ap-palette__enter { flex: none; color: var(--ap-accent-ink); }
+.ap-palette__empty { display: flex; gap: var(--ap-space-3); align-items: flex-start; padding: var(--ap-space-6) var(--ap-space-4); color: var(--ap-text-muted); }
+.ap-palette__empty p { margin: 0; }
+.ap-palette__footer { display: flex; gap: var(--ap-space-5); align-items: center; padding: var(--ap-space-2) var(--ap-space-4); border-top: 1px solid var(--ap-border); background: var(--ap-surface-sunken); color: var(--ap-text-muted); font-size: var(--ap-text-xs); }
+.ap-palette__footer span { display: inline-flex; align-items: center; gap: 4px; }
+.ap-palette__footer span:last-child { margin-left: auto; }
+@media (max-width: 767px) {
+  .ap-palette { margin: 0 auto auto; width: 100vw; max-width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; border: 0; }
+  .ap-palette__footer { display: none; }
+}
+.ap-header__mark { display: none; flex: none; border-radius: 8px; }
+.ap-breadcrumbs { min-width: 0; flex: 1; }
+.ap-breadcrumbs ol { display: flex; align-items: center; gap: var(--ap-space-1); margin: 0; padding: 0; list-style: none; min-width: 0; }
+.ap-breadcrumbs li { display: inline-flex; align-items: center; gap: var(--ap-space-1); min-width: 0; color: var(--ap-text-muted); font-size: var(--ap-text-sm); white-space: nowrap; }
+.ap-breadcrumbs li svg { flex: none; color: var(--ap-text-faint); }
+.ap-breadcrumbs a { color: var(--ap-text-muted); text-decoration: none; border-radius: 4px; }
+@media (hover: hover) and (pointer: fine) { .ap-breadcrumbs a:hover { color: var(--ap-text); text-decoration: underline; } }
+.ap-breadcrumbs__current span { color: var(--ap-text); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+/* Only the current page shrinks (with an ellipsis); ancestors keep their width, so crumbs never overlap. */
+.ap-breadcrumbs li { flex: none; }
+.ap-breadcrumbs li.ap-breadcrumbs__current { flex: 0 1 auto; min-width: 0; }
+.ap-breadcrumbs__current span { display: block; white-space: nowrap; min-width: 0; }
+/* Mid widths (full sidebar but a narrower header): drop the group crumb and the snapshot note first. */
+@media (max-width: 1279px) {
+  .ap-breadcrumbs__group:not(:has(a)) { display: none; }
+  .ap-header__snapshot { display: none; }
+}
+
+.ap-header__actions { display: flex; align-items: center; gap: var(--ap-space-4); flex: none; }
+.ap-header__snapshot { font-size: var(--ap-text-xs); color: var(--ap-text-muted); white-space: nowrap; }
+.ap-header__snapshot time { color: var(--ap-text); font-weight: 600; }
+.ap-header__private { text-decoration: none; border-radius: var(--ap-radius-pill); }
+
+/* ---------- main ---------- */
+.ap-main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--ap-content-max);
+  margin: 0 auto;
+  padding: var(--ap-space-8) var(--ap-space-6) var(--ap-space-12);
+}
+.ap-main:focus { outline: none; }
+
+/* ---------- mobile tab bar and group sub-nav (phones only) ---------- */
+.ap-tabbar, .ap-subnav { display: none; }
+
+/* ---------- 768-1023: icon rail ---------- */
+@media (max-width: 1023px) {
+  .ap-sidebar__collapse { display: none; }
+  .ap-header__snapshot { display: none; }
+  .ap-searchbtn { min-width: 0; }
+  .ap-main { padding: var(--ap-space-6) var(--ap-space-5) var(--ap-space-10); }
+}
+
+/* ---------- <768: phone ---------- */
+@media (max-width: 767px) {
+  .ap-shell, .ap-shell[data-nav="collapsed"] { grid-template-columns: minmax(0, 1fr); }
+  .ap-sidebar { display: none; }
+  .ap-header { padding: env(safe-area-inset-top, 0px) var(--ap-space-4) 0; gap: var(--ap-space-3); min-height: 52px; }
+  .ap-header__mark { display: inline-flex; }
+  .ap-breadcrumbs__root, .ap-breadcrumbs__group { display: none !important; }
+  .ap-breadcrumbs__current svg { display: none; }
+  .ap-breadcrumbs__current span { font-size: var(--ap-text-lg); font-family: var(--ap-font-display); }
+  .ap-searchbtn { min-width: 0; width: var(--ap-target-min); height: var(--ap-target-min); justify-content: center; padding: 0; box-shadow: none; }
+  .ap-searchbtn__kbd { display: none; }
+  /* the word stays as the accessible name; only its box is hidden */
+  .ap-searchbtn__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ap-main { padding: var(--ap-space-5) var(--ap-space-4) calc(var(--ap-tabbar-h) + var(--ap-space-8) + env(safe-area-inset-bottom, 0px)); }
+
+  .ap-tabbar {
+    display: block;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--ap-z-nav);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: var(--ap-surface);
+    border-top: 1px solid var(--ap-border);
+  }
+  .ap-tabbar ul { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin: 0; padding: 0; list-style: none; }
+  .ap-tab {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    width: 100%; height: var(--ap-tabbar-h);
+    border: 0; background: transparent;
+    color: var(--ap-text-muted); font-size: 11px; font-weight: 600; text-decoration: none;
+  }
+  .ap-tab.active, .ap-tab[data-active="true"] { color: var(--ap-accent-ink); }
+  .ap-tab.active::before, .ap-tab[data-active="true"]::before {
+    content: ""; position: absolute; top: 0; left: 30%; right: 30%; height: 3px; border-radius: 0 0 3px 3px; background: var(--ap-accent);
+  }
+  .ap-tab:active { transform: scale(0.96); }
+  .ap-tab.active { font-weight: 700; }
+
+  /* Pages of the current group: a quiet scrollable row under the header. */
+  .ap-subnav {
+    display: block;
+    position: sticky; top: 52px; z-index: calc(var(--ap-z-sticky) - 1);
+    background: var(--ap-bg);
+    border-bottom: 1px solid var(--ap-border);
+  }
+  .ap-subnav ul {
+    display: flex; gap: var(--ap-space-1); margin: 0; padding: 6px var(--ap-space-3);
+    list-style: none; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+  }
+  .ap-subnav ul::-webkit-scrollbar { display: none; }
+  .ap-subnav__link {
+    display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--ap-space-3);
+    border-radius: var(--ap-radius-pill); white-space: nowrap;
+    color: var(--ap-text-muted); font-size: var(--ap-text-sm); font-weight: 600; text-decoration: none;
+  }
+  .ap-subnav__link.active { background: var(--ap-accent-soft); color: var(--ap-accent-ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ap-accent) 30%, transparent); }
+}
+@media (max-width: 767px) and (prefers-reduced-transparency: reduce) { .ap-subnav { background: var(--ap-bg); } }
+@media (prefers-reduced-motion: reduce) { .ap-navgroup__body, .ap-navgroup__chevron { transition: none; } }
+
+/* REL-01: a quiet note at the end of every page: what the catalogue is, and where the planner lives. */
+.ap-footnote { margin-top: var(--ap-space-10); padding-top: var(--ap-space-4); border-top: 1px solid var(--ap-border); }
+.ap-footnote p { margin: 0; max-width: 72ch; font-size: var(--ap-text-sm); line-height: 1.5; color: var(--ap-text-muted); }

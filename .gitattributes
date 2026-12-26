@@ -1,0 +1,22 @@
+# Bifrost: attributes (REL-01.1, unchanged in REL-01.2)
+#
+# Store and check out every file byte for byte, whatever core.autocrlf says on the machine. Generated JSON, visual
+# baselines and recorded hashes depend on exact bytes. Diffs still work: Git detects binary content itself.
+* -text
+
+# Binary formats: never diff or merge them as text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.xlsx binary
+*.docx binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.zip binary
+*.gz binary

@@ -1,0 +1,153 @@
+/* AP-09.1: compare page refinements (Bifrost). Owned by the compare workstream; uses semantic tokens only.
+   The programme comparison uses its own .ap-cmp namespace, so the country comparison (which shares the older
+   .ap-compare rules in planner.css) is not affected. */
+
+/* ---------- wide screens: sticky table ---------- */
+/* The scroll box never grows taller than the viewport below the app header, so once it reaches the top of the page
+   the programme header row stays visible while the attributes scroll beneath it. Vertical overscroll chains back to
+   the page, so the page keeps scrolling past the end of the table. */
+.ap-cmp {
+  --cmp-label-w: 196px;
+  --cmp-col-w: 248px;
+  margin: 0;
+  max-height: calc(100dvh - var(--ap-header-h) - var(--ap-space-6));
+  overflow: auto;
+  overscroll-behavior-x: contain;
+  border-radius: var(--ap-radius-panel);
+  background: var(--ap-surface);
+}
+.ap-cmp__table { table-layout: fixed; width: 100%; min-width: calc(var(--cmp-label-w) + 2 * var(--cmp-col-w)); }
+.ap-cmp[data-count="3"] .ap-cmp__table { min-width: calc(var(--cmp-label-w) + 3 * var(--cmp-col-w)); }
+.ap-cmp[data-count="4"] .ap-cmp__table { min-width: calc(var(--cmp-label-w) + 4 * var(--cmp-col-w)); }
+.ap-cmp__labelcol { width: var(--cmp-label-w); }
+
+/* header row: sticky at the top of the scroll box */
+.ap-cmp thead th {
+  position: sticky; top: 0; z-index: 2;
+  padding: var(--ap-space-4);
+  background: var(--ap-surface);
+  border-bottom: 1px solid var(--ap-border-strong);
+  white-space: normal; vertical-align: top;
+  font-size: var(--ap-text-sm); color: var(--ap-text);
+}
+/* corner cell: sticky on both axes, above everything else */
+.ap-cmp thead .ap-cmp__corner {
+  left: 0; z-index: 4;
+  vertical-align: bottom;
+  font-size: var(--ap-text-xs); font-weight: 600; color: var(--ap-text-muted);
+  box-shadow: inset -1px 0 0 var(--ap-border);
+}
+.ap-cmp__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--ap-space-1) var(--ap-space-2); }
+.ap-cmp__head .ap-iconlink { margin: -2px -6px 0 0; }
+
+/* Long programme names (some exceed 120 characters) wrap and are clamped; the full name is still the link's text
+   (read in full by screen readers), is shown in the title tooltip and opens in full on keyboard focus. */
+.ap-cmp__name {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
+  font-size: var(--ap-text-md); font-weight: 600; line-height: 1.35;
+  color: var(--ap-accent-ink); text-decoration: none;
+  overflow-wrap: anywhere; text-wrap: pretty;
+}
+.ap-cmp__name:focus-visible { -webkit-line-clamp: unset; line-clamp: none; }
+@media (hover: hover) and (pointer: fine) {
+  .ap-cmp__name:hover { text-decoration: underline; text-underline-offset: 3px; }
+}
+.ap-cmp__inst {
+  grid-column: 1 / -1;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+  font-weight: 400; line-height: 1.45; overflow-wrap: anywhere;
+}
+
+/* section rows: real rowgroup headers; the label stays in view while the table scrolls sideways */
+.ap-cmp .ap-cmp__section > th {
+  padding: 0;
+  background: var(--ap-surface-sunken);
+  border-top: 1px solid var(--ap-border);
+  border-bottom: 1px solid var(--ap-border);
+  text-align: left;
+}
+.ap-cmp__group:first-of-type .ap-cmp__section > th { border-top: 0; }
+.ap-cmp__section-label {
+  position: sticky; left: 0;
+  display: inline-block;
+  padding: var(--ap-space-3) var(--ap-space-4) var(--ap-space-2);
+  font-size: var(--ap-text-md); font-weight: 600; color: var(--ap-text);
+  letter-spacing: 0; text-transform: none;
+}
+
+/* attribute labels: sticky on the left while scrolling sideways */
+.ap-cmp tbody th[scope="row"] {
+  position: sticky; left: 0; z-index: 1;
+  background: var(--ap-surface);
+  box-shadow: inset -1px 0 0 var(--ap-border);
+  color: var(--ap-text-muted); font-weight: 500;
+  overflow-wrap: anywhere; text-wrap: pretty;
+}
+.ap-cmp tbody tr[data-differs="true"] > th[scope="row"] { color: var(--ap-text); font-weight: 600; }
+.ap-cmp tbody td { overflow-wrap: anywhere; line-height: 1.5; text-wrap: pretty; }
+@media (hover: hover) and (pointer: fine) {
+  .ap-cmp tbody tr:not(.ap-cmp__section):hover > * { background: var(--ap-surface-sunken); }
+  .ap-cmp .ap-cmp__section:hover > th { background: var(--ap-surface-sunken); }
+}
+
+@media (max-width: 1023px) {
+  .ap-cmp { --cmp-label-w: 156px; --cmp-col-w: 224px; }
+}
+
+/* ---------- narrow screens: stacked per attribute ---------- */
+.ap-cmp-stack { display: flex; flex-direction: column; gap: var(--ap-space-4); min-width: 0; }
+.ap-cmp-key {
+  flex: none;
+  display: inline-grid; place-items: center;
+  min-width: 24px; height: 24px; padding: 0 6px;
+  border-radius: var(--ap-radius-pill);
+  background: var(--ap-accent-soft); color: var(--ap-accent-ink);
+  font-size: var(--ap-text-xs); font-weight: 700; line-height: 1;
+}
+.ap-cmp-key[data-all="true"] { background: var(--ap-surface-sunken); color: var(--ap-text-muted); }
+
+.ap-cmp-stack__programmes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--ap-space-2); }
+.ap-cmp-stack__programme {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: var(--ap-space-3);
+  padding: var(--ap-space-3) var(--ap-space-3) var(--ap-space-3) var(--ap-space-4);
+  background: var(--ap-surface);
+  border: 1px solid var(--ap-border); border-radius: var(--ap-radius-panel);
+}
+.ap-cmp-stack__programme-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ap-cmp-stack__programme .ap-cmp__inst { font-size: var(--ap-text-xs); color: var(--ap-text-muted); }
+.ap-cmp-stack__programme .ap-iconlink { margin: -4px -4px 0 0; }
+
+.ap-cmp-stack__section {
+  background: var(--ap-surface);
+  border: 1px solid var(--ap-border); border-radius: var(--ap-radius-panel);
+}
+.ap-cmp-stack__title {
+  margin: 0;
+  padding: var(--ap-space-3) var(--ap-space-4);
+  background: var(--ap-surface-sunken);
+  border-bottom: 1px solid var(--ap-border);
+  border-radius: calc(var(--ap-radius-panel) - 1px) calc(var(--ap-radius-panel) - 1px) 0 0;
+  font-family: var(--ap-font-ui); font-size: var(--ap-text-md); font-weight: 600; line-height: 1.35;
+  text-wrap: balance;
+}
+.ap-cmp-stack__rows { margin: 0; }
+.ap-cmp-stack__row { padding: var(--ap-space-3) var(--ap-space-4); display: flex; flex-direction: column; gap: var(--ap-space-2); }
+.ap-cmp-stack__row + .ap-cmp-stack__row { border-top: 1px solid var(--ap-border); }
+.ap-cmp-stack__label { font-size: var(--ap-text-sm); font-weight: 600; color: var(--ap-text); text-wrap: pretty; }
+.ap-cmp-stack__row:not([data-differs="true"]) .ap-cmp-stack__label { color: var(--ap-text-muted); font-weight: 500; }
+.ap-cmp-stack__value {
+  margin: 0;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--ap-space-3); row-gap: 2px;
+  align-items: start;
+}
+.ap-cmp-stack__value .ap-cmp-key { grid-row: span 2; }
+.ap-cmp-stack__who {
+  position: relative; /* clips the visually hidden separator, which would otherwise widen the page */
+  min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font-size: var(--ap-text-xs); color: var(--ap-text-muted); line-height: 24px;
+}
+.ap-cmp-stack__val { min-width: 0; font-size: var(--ap-text-sm); line-height: 1.5; overflow-wrap: anywhere; text-wrap: pretty; }
+.ap-cmp-stack__empty {
+  margin: 0; padding: var(--ap-space-4);
+  background: var(--ap-surface); border: 1px solid var(--ap-border); border-radius: var(--ap-radius-panel);
+}

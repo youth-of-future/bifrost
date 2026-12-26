@@ -1,0 +1,601 @@
+{
+  "format": "application-planner-backup",
+  "formatVersion": 1,
+  "schemaVersion": 1,
+  "exportedAt": "2026-12-25T09:00:00.000Z",
+  "app": {
+    "catalogueSnapshot": "2026-12-24"
+  },
+  "counts": {
+    "profile": 1,
+    "shortlist": 4,
+    "applications": 2,
+    "documents": 3,
+    "englishEvidence": 2,
+    "referees": 2,
+    "refereeRequests": 2,
+    "tasks": 3,
+    "expenses": 3,
+    "exchangeRates": 1,
+    "assessments": 1
+  },
+  "stores": {
+    "profile": [
+      {
+        "id": "me",
+        "createdAt": "2026-12-25T07:53:46.756Z",
+        "updatedAt": "2026-12-25T07:53:46.756Z",
+        "displayName": "Alex Example",
+        "nationality": "Examplestan",
+        "applicantCategory": "International (non-EU)",
+        "residence": null,
+        "qualifications": [
+          {
+            "id": "q1",
+            "level": "Bachelor",
+            "title": "BSc Example Engineering",
+            "discipline": "Computer engineering",
+            "institution": "Example State University",
+            "country": "Examplestan",
+            "start": "2014-09",
+            "graduation": "2019-06",
+            "gpa": "3.40",
+            "gpaScale": "4.00",
+            "gradeAsStated": "Very good",
+            "credits": {
+              "amount": "160",
+              "system": "Example credit hours"
+            },
+            "mediumOfInstruction": "English",
+            "subjects": [],
+            "evidence": "official-document",
+            "notes": null
+          }
+        ],
+        "employment": [
+          {
+            "id": "e1",
+            "organisation": "Synthetic Analytics Ltd",
+            "role": "Data analyst",
+            "start": "2019-09",
+            "end": "2022-08",
+            "current": false,
+            "mode": "full-time",
+            "weeklyHours": null,
+            "location": null,
+            "evidence": "cv",
+            "notes": null
+          },
+          {
+            "id": "e2",
+            "organisation": "Fictional Sports Club",
+            "role": "Volunteer coach",
+            "start": "2021-01",
+            "end": null,
+            "current": true,
+            "mode": "volunteer",
+            "weeklyHours": 6,
+            "location": null,
+            "evidence": "owner-confirmed",
+            "notes": null
+          }
+        ],
+        "activities": [
+          {
+            "id": "a1",
+            "kind": "leadership",
+            "title": "Youth league organiser",
+            "organisation": "Fictional Sports Club",
+            "start": "2021-01",
+            "end": null,
+            "evidence": "owner-confirmed",
+            "notes": null
+          }
+        ],
+        "interests": null,
+        "preferredCountries": [
+          "Sweden",
+          "Germany"
+        ],
+        "preferredDisciplines": [],
+        "fundingPreferences": null,
+        "budget": null,
+        "budgetNote": null,
+        "notes": null
+      }
+    ],
+    "shortlist": [
+      {
+        "id": "006b0fce-9363-4acd-b58c-05e53d5d9788",
+        "createdAt": "2026-12-25T07:53:46.757Z",
+        "updatedAt": "2026-12-25T07:53:46.757Z",
+        "intake": "2027/28",
+        "fundingRouteIds": [
+          "SCH-005",
+          "SCH-193"
+        ],
+        "fundingNote": null,
+        "priority": 2,
+        "reasons": null,
+        "notes": null,
+        "compare": true,
+        "opportunityId": "PRG-412",
+        "kind": "programme",
+        "labelSnapshot": "Computer Science: Applied Data Science, Master's Programme (Two-Year)"
+      },
+      {
+        "id": "36c31130-36df-4ca4-96e7-d20522b7874e",
+        "createdAt": "2026-12-25T07:53:46.757Z",
+        "updatedAt": "2026-12-25T07:53:46.757Z",
+        "intake": null,
+        "fundingRouteIds": [],
+        "fundingNote": null,
+        "priority": null,
+        "reasons": null,
+        "notes": null,
+        "compare": false,
+        "opportunityId": "PRG-GONE",
+        "kind": "programme",
+        "labelSnapshot": "Retired Example Programme"
+      },
+      {
+        "id": "6403bc09-b19c-416c-81c1-f70f659ce195",
+        "createdAt": "2026-12-25T07:53:46.756Z",
+        "updatedAt": "2026-12-25T07:53:46.756Z",
+        "intake": "2027/28",
+        "fundingRouteIds": [
+          "SCH-019"
+        ],
+        "fundingNote": null,
+        "priority": 1,
+        "reasons": "Joint degree; data science focus.",
+        "notes": null,
+        "compare": true,
+        "opportunityId": "PRG-075",
+        "kind": "programme",
+        "labelSnapshot": "Master's Programme in Communications Engineering and Data Science (CoDaS)"
+      },
+      {
+        "id": "ea7c70ae-4b06-467e-86a9-9289fdeb6103",
+        "createdAt": "2026-12-25T07:53:46.757Z",
+        "updatedAt": "2026-12-25T07:53:46.757Z",
+        "intake": null,
+        "fundingRouteIds": [],
+        "fundingNote": null,
+        "priority": 3,
+        "reasons": null,
+        "notes": null,
+        "compare": true,
+        "opportunityId": "PRG-020",
+        "kind": "programme",
+        "labelSnapshot": "Data Science Master"
+      }
+    ],
+    "applications": [
+      {
+        "id": "12710b63-8c37-4eea-96de-d103288099df",
+        "createdAt": "2026-12-25T07:53:46.757Z",
+        "updatedAt": "2026-12-25T07:53:46.757Z",
+        "intake": "2027/28",
+        "stage": "considering",
+        "stageHistory": [
+          {
+            "stage": "considering",
+            "at": "2026-12-25T07:53:46.757Z",
+            "note": null
+          }
+        ],
+        "fundingRoutes": [],
+        "deadlineIds": [
+          "DL-a248dd23efd6"
+        ],
+        "officialUrl": null,
+        "portalReference": null,
+        "submittedOn": null,
+        "decisionOn": null,
+        "requirements": [],
+        "notes": null,
+        "shortlistId": "006b0fce-9363-4acd-b58c-05e53d5d9788",
+        "opportunityId": "PRG-412",
+        "kind": "programme",
+        "labelSnapshot": "Computer Science: Applied Data Science, Master's Programme (Two-Year)"
+      },
+      {
+        "id": "9744e05b-a5f9-454d-96cd-5eed082f5e4e",
+        "createdAt": "2026-12-25T07:53:46.757Z",
+        "updatedAt": "2026-12-25T07:53:46.757Z",
+        "intake": "2027/28",
+        "stage": "preparing",
+        "stageHistory": [
+          {
+            "stage": "considering",
+            "at": "2026-12-01T09:00:00.000Z",
+            "note": null
+          },
+          {
+            "stage": "preparing",
+            "at": "2026-12-10T09:00:00.000Z",
+            "note": null
+          }
+        ],
+        "fundingRoutes": [
+          {
+            "id": "SCH-019",
+            "label": "Erasmus Mundus Joint Masters scholarships (scheme)",
+            "decision": "applying",
+            "notes": null
+          }
+        ],
+        "deadlineIds": [
+          "DL-53693fe0d983",
+          "DL-2f380e76a977"
+        ],
+        "officialUrl": null,
+        "portalReference": null,
+        "submittedOn": null,
+        "decisionOn": null,
+        "requirements": [
+          {
+            "id": "acd0d48e-b330-488e-a99c-bb991ea86e6b",
+            "origin": "user",
+            "sourceRefs": [],
+            "status": "ready",
+            "documentId": null,
+            "refereeRequestId": null,
+            "dueDate": null,
+            "notes": null,
+            "category": "document",
+            "label": "CV"
+          },
+          {
+            "id": "8a515eaa-bf22-42ad-bf6c-941b60e0052f",
+            "origin": "user",
+            "sourceRefs": [],
+            "status": "in-progress",
+            "documentId": null,
+            "refereeRequestId": null,
+            "dueDate": null,
+            "notes": null,
+            "category": "document",
+            "label": "Transcript"
+          },
+          {
+            "id": "414f96aa-4f52-4f8b-8d5b-909503037a55",
+            "origin": "user",
+            "sourceRefs": [],
+            "status": "unknown",
+            "documentId": null,
+            "refereeRequestId": null,
+            "dueDate": null,
+            "notes": null,
+            "category": "english",
+            "label": "English evidence"
+          },
+          {
+            "id": "c68afdcc-030f-4f89-a957-98d5a3d34e77",
+            "origin": "user",
+            "sourceRefs": [],
+            "status": "not-started",
+            "documentId": null,
+            "refereeRequestId": null,
+            "dueDate": null,
+            "notes": null,
+            "category": "referee",
+            "label": "Two references"
+          },
+          {
+            "id": "c49e3248-af8e-43af-88a9-495f91d2fb89",
+            "origin": "user",
+            "sourceRefs": [],
+            "status": "not-applicable",
+            "documentId": null,
+            "refereeRequestId": null,
+            "dueDate": null,
+            "notes": null,
+            "category": "other",
+            "label": "Portfolio"
+          }
+        ],
+        "notes": null,
+        "shortlistId": "6403bc09-b19c-416c-81c1-f70f659ce195",
+        "opportunityId": "PRG-075",
+        "kind": "programme",
+        "labelSnapshot": "Master's Programme in Communications Engineering and Data Science (CoDaS)"
+      }
+    ],
+    "documents": [
+      {
+        "id": "017436d6-0848-425b-be1b-290d5053c59d",
+        "createdAt": "2026-12-25T07:53:46.757Z",
+        "updatedAt": "2026-12-25T07:53:46.757Z",
+        "availability": "available",
+        "language": null,
+        "translation": "unknown",
+        "certification": "unknown",
+        "issueDate": null,
+        "expiryDate": null,
+        "version": null,
+        "locationHint": null,
+        "evidence": "cv",
+        "applicationIds": [
+          "9744e05b-a5f9-454d-96cd-5eed082f5e4e"
+        ],
+        "notes": null,
+        "title": "CV (example)",
+        "type": "cv-academic"
+      },
+      {
+        "id": "c418ad13-e615-40bc-b34f-3a9dc04df933",
+        "createdAt": "2026-12-25T07:53:46.757Z",
+        "updatedAt": "2026-12-25T07:53:46.757Z",
+        "availability": "requested",
+        "language": null,
+        "translation": "needed",
+        "certification": "needed",
+        "issueDate": null,
+        "expiryDate": null,
+        "version": null,
+        "locationHint": null,
+        "evidence": "not-recorded",
+        "applicationIds": [],
+        "notes": null,
+        "title": "Transcript (example)",
+        "type": "transcript"
+      },
+      {
+        "id": "f04246b3-ea3d-446c-b622-8374509dd513",
+        "createdAt": "2026-12-25T07:53:46.757Z",
+        "updatedAt": "2026-12-25T07:53:46.757Z",
+        "availability": "available",
+        "language": null,
+        "translation": "unknown",
+        "certification": "unknown",
+        "issueDate": null,
+        "expiryDate": "2027-03-01",
+        "version": null,
+        "locationHint": null,
+        "evidence": "not-recorded",
+        "applicationIds": [],
+        "notes": null,
+        "title": "Passport (example)",
+        "type": "passport"
+      }
+    ],
+    "englishEvidence": [
+      {
+        "id": "4b05cc4a-977c-4fab-9ddf-aad98fda491c",
+        "createdAt": "2026-12-25T07:53:46.757Z",
+        "updatedAt": "2026-12-25T07:53:46.757Z",
+        "testType": "IELTS Academic",
+        "testDate": null,
+        "bookingConfirmed": false,
+        "scores": null,
+        "targetScores": {
+          "overall": "7.0",
+          "listening": null,
+          "reading": null,
+          "writing": "6.5",
+          "speaking": null
+        },
+        "certificateAvailable": "unknown",
+        "validUntil": null,
+        "evidence": "not-recorded",
+        "documentId": null,
+        "notes": null,
+        "kind": "test-planned",
+        "title": "IELTS Academic (planned)"
+      },
+      {
+        "id": "a5925faf-35f2-4054-afba-4b60d087399b",
+        "createdAt": "2026-12-25T07:53:46.757Z",
+        "updatedAt": "2026-12-25T07:53:46.757Z",
+        "testType": null,
+        "testDate": null,
+        "bookingConfirmed": false,
+        "scores": null,
+        "targetScores": null,
+        "certificateAvailable": "unknown",
+        "validUntil": null,
+        "evidence": "official-document",
+        "documentId": null,
+        "notes": null,
+        "kind": "english-medium-degree",
+        "title": "English-medium bachelor (example)"
+      }
+    ],
+    "referees": [
+      {
+        "id": "060472a3-a605-46ed-8b6e-ebd2aa8030ed",
+        "createdAt": "2026-12-25T07:53:46.757Z",
+        "updatedAt": "2026-12-25T07:53:46.757Z",
+        "relationship": "Thesis supervisor",
+        "category": "academic",
+        "contact": null,
+        "generalLetter": "signed",
+        "generalLetterEvidence": "owner-confirmed",
+        "notes": null,
+        "name": "Dr Example Referee"
+      },
+      {
+        "id": "89bcbc28-57be-42ef-9382-9ff6f3fc76e1",
+        "createdAt": "2026-12-25T07:53:46.757Z",
+        "updatedAt": "2026-12-25T07:53:46.757Z",
+        "relationship": "Line manager",
+        "category": "professional",
+        "contact": null,
+        "generalLetter": "unknown",
+        "generalLetterEvidence": "not-recorded",
+        "notes": null,
+        "name": "Example Manager"
+      }
+    ],
+    "refereeRequests": [
+      {
+        "id": "76e183f9-0e37-48bf-9a60-1aaceb975304",
+        "createdAt": "2026-12-25T07:53:46.757Z",
+        "updatedAt": "2026-12-25T07:53:46.757Z",
+        "applicationId": "9744e05b-a5f9-454d-96cd-5eed082f5e4e",
+        "purpose": "Programme reference",
+        "status": "agreement-requested",
+        "dueDate": null,
+        "deadlineId": null,
+        "submittedOn": null,
+        "evidenceNote": null,
+        "notes": null,
+        "refereeId": "89bcbc28-57be-42ef-9382-9ff6f3fc76e1"
+      },
+      {
+        "id": "f6386b0e-977a-44e6-8a4e-7f1338bd92ae",
+        "createdAt": "2026-12-25T07:53:46.757Z",
+        "updatedAt": "2026-12-25T07:53:46.757Z",
+        "applicationId": "9744e05b-a5f9-454d-96cd-5eed082f5e4e",
+        "purpose": "Programme reference",
+        "status": "agreed",
+        "dueDate": "2027-01-12",
+        "deadlineId": null,
+        "submittedOn": null,
+        "evidenceNote": null,
+        "notes": null,
+        "refereeId": "060472a3-a605-46ed-8b6e-ebd2aa8030ed"
+      }
+    ],
+    "tasks": [
+      {
+        "id": "495d8b8c-ef9a-44fc-a4aa-0923114141f7",
+        "createdAt": "2026-12-25T07:53:46.757Z",
+        "updatedAt": "2026-12-25T07:53:46.757Z",
+        "description": null,
+        "kind": "task",
+        "category": "funding",
+        "priority": null,
+        "dueDate": null,
+        "status": "done",
+        "completedAt": "2026-12-20T10:00:00Z",
+        "applicationId": null,
+        "opportunityId": null,
+        "deadlineId": null,
+        "origin": "user",
+        "notes": null,
+        "title": "Compare funding routes"
+      },
+      {
+        "id": "58f43a22-4e8b-4022-823a-1de59cf007e0",
+        "createdAt": "2026-12-25T07:53:46.757Z",
+        "updatedAt": "2026-12-25T07:53:46.757Z",
+        "description": null,
+        "kind": "target",
+        "category": "document",
+        "priority": "high",
+        "dueDate": "2027-01-02",
+        "status": "open",
+        "completedAt": null,
+        "applicationId": "9744e05b-a5f9-454d-96cd-5eed082f5e4e",
+        "opportunityId": null,
+        "deadlineId": "DL-53693fe0d983",
+        "origin": "user",
+        "notes": null,
+        "title": "Draft motivation letter (example)"
+      },
+      {
+        "id": "59e00888-1c62-4af1-a8b8-31356ca31bfb",
+        "createdAt": "2026-12-25T07:53:46.757Z",
+        "updatedAt": "2026-12-25T07:53:46.757Z",
+        "description": null,
+        "kind": "task",
+        "category": "document",
+        "priority": "medium",
+        "dueDate": "2027-01-08",
+        "status": "open",
+        "completedAt": null,
+        "applicationId": null,
+        "opportunityId": null,
+        "deadlineId": null,
+        "origin": "user",
+        "notes": null,
+        "title": "Request certified transcript translation"
+      }
+    ],
+    "expenses": [
+      {
+        "id": "7904a484-8447-4d8e-a29c-cca58093ef54",
+        "createdAt": "2026-12-25T07:53:46.757Z",
+        "updatedAt": "2026-12-25T07:53:46.757Z",
+        "category": "translation",
+        "status": "paid",
+        "basis": "actual",
+        "date": "2026-12-15",
+        "applicationId": null,
+        "opportunityId": null,
+        "notes": null,
+        "label": "Translation (example)",
+        "money": {
+          "amount": "40.50",
+          "currency": "EUR"
+        }
+      },
+      {
+        "id": "84106474-51bd-45e0-b771-0aafc9547568",
+        "createdAt": "2026-12-25T07:53:46.757Z",
+        "updatedAt": "2026-12-25T07:53:46.757Z",
+        "category": "application-fee",
+        "status": "planned",
+        "basis": "estimate",
+        "date": null,
+        "applicationId": "9744e05b-a5f9-454d-96cd-5eed082f5e4e",
+        "opportunityId": null,
+        "notes": null,
+        "label": "Application fee (example)",
+        "money": {
+          "amount": "75.00",
+          "currency": "EUR"
+        }
+      },
+      {
+        "id": "fbf3a850-8759-46c9-922b-460ca8fbd4c2",
+        "createdAt": "2026-12-25T07:53:46.757Z",
+        "updatedAt": "2026-12-25T07:53:46.757Z",
+        "category": "english-test",
+        "status": "planned",
+        "basis": "estimate",
+        "date": null,
+        "applicationId": null,
+        "opportunityId": null,
+        "notes": null,
+        "label": "IELTS Academic (example)",
+        "money": {
+          "amount": "4500.00",
+          "currency": "EGP"
+        }
+      }
+    ],
+    "exchangeRates": [
+      {
+        "id": "c294e302-c83b-47f3-9782-deab70adcd91",
+        "createdAt": "2026-12-25T07:53:46.757Z",
+        "updatedAt": "2026-12-25T07:53:46.757Z",
+        "rateDate": "2026-12-20",
+        "source": "Example manual rate",
+        "from": "EGP",
+        "to": "EUR",
+        "rate": "0.0185"
+      }
+    ],
+    "assessments": [
+      {
+        "id": "91b07a03-2ad5-4fc4-a4c9-a30099cd844d",
+        "createdAt": "2026-12-25T07:53:46.757Z",
+        "updatedAt": "2026-12-25T07:53:46.757Z",
+        "applicationId": "9744e05b-a5f9-454d-96cd-5eed082f5e4e",
+        "sourceClaimIds": [],
+        "basis": "Test planned, not booked.",
+        "reviewedAt": "2026-12-25T07:53:46.757Z",
+        "opportunityId": "PRG-075",
+        "area": "english",
+        "requirementKey": "english:tests",
+        "requirementText": "English evidence",
+        "status": "evidence-missing"
+      }
+    ]
+  },
+  "sha256": "5ecb7de6351155f778035ce1480580d54faac407b3536ec61bfb3a6188591f3c"
+}

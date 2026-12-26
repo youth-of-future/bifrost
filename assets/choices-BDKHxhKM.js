@@ -1,0 +1,1 @@
+function e(e,t){return e.map(e=>({value:e,label:t?.[e]??e.replace(/-/g,` `).replace(/^./,e=>e.toUpperCase())}))}export{e as t};

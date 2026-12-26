@@ -1,0 +1,1 @@
+import{qn as e,vr as t}from"./index-GQfxlQC7.js";var n=t();function r({status:t}){return(0,n.jsx)(`div`,{className:`ap-action-notice`,role:`status`,"aria-live":`polite`,children:t&&(0,n.jsx)(e,{tone:t.tone===`ok`?`ok`:`problem`,children:t.text})})}export{r as t};
